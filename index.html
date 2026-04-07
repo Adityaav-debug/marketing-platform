@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Content Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .container {
+      width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    input, select {
+      background: #0f172a;
+      color: white;
+    }
+
+    button {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #0f172a;
+      border-radius: 10px;
+
+      white-space: pre-line;
+      color: #e2e8f0;
+      min-height: 120px;
+
+      line-height: 1.6;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>AI Content Generator 🚀</h1>
+
+    <input id="topic" placeholder="Enter topic..." />
+
+    <select id="platform">
+      <option value="linkedin">LinkedIn</option>
+      <option value="twitter">Twitter</option>
+      <option value="instagram">Instagram</option>
+    </select>
+
+    <select id="tone">
+      <option value="professional">Professional</option>
+      <option value="casual">Casual</option>
+      <option value="viral">Viral</option>
+    </select>
+
+    <!-- 🔥 FIXED BUTTON -->
+    <button id="generateBtn">Generate</button>
+
+    <div id="output" class="output"></div>
+  </div>
+
+  <script>
+    async function generateContent() {
+      console.log("BUTTON CLICKED 🔥");
+
+      const topic = document.getElementById("topic").value;
+      const platform = document.getElementById("platform").value;
+      const tone = document.getElementById("tone").value;
+
+      const outputDiv = document.getElementById("output");
+
+      // 🔥 Loading state
+      outputDiv.innerText = "Generating... ⏳";
+
+      try {
+        const res = await fetch("http://localhost:5000/api/generate-content", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            userId: "aditya123",
+            topic,
+            platform,
+            tone
+          })
+        });
+
+        const data = await res.json();
+
+        console.log("API RESPONSE:", data);
+
+        // 🔥 Handles ALL backend formats
+        outputDiv.innerText =
+          data.campaign?.content ||
+          data.content ||
+          data.text ||
+          "No content received ❌";
+
+      } catch (err) {
+        console.error(err);
+        outputDiv.innerText = "Error generating content ❌";
+      }
+    }
+
+    // 🔥 CONNECT BUTTON
+    document.getElementById("generateBtn").addEventListener("click", generateContent);
+  </script>
+
+</body>
+</html>
